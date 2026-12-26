@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='black'/%3E%3Cpath d='M32 1a31 31 0 0 0 0 62 15.5 15.5 0 0 0 0-31 15.5 15.5 0 0 1 0-31' fill='white'/%3E%3Ccircle cx='32' cy='16.5' r='5' fill='black'/%3E%3Ccircle cx='32' cy='47.5' r='5' fill='white'/%3E%3C/svg%3E">
+
+<!-- SEO -->
+<title>天机所示 · 八字命格推演 · 四柱紫微称骨合参免费测算</title>
+<meta name="description" content="天机所示——融合四柱推命、紫微斗数、称骨算命、奇门遁甲、纳音五行、神煞体系、姓名五格七大命理体系，精准推演，生成专属全息命格报告。输入生辰八字，即刻解析大运流年、财运婚姻、事业格局。">
+<meta name="keywords" content="八字算命,四柱推命,紫微斗数,称骨算命,生辰八字,大运流年,命格分析,免费测算,姓名五格,奇门遁甲,纳音五行,命理报告">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/">
+
+<!-- Open Graph（微信/微博分享） -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:title" content="天机所示 · 八字命格推演">
+<meta property="og:description" content="七大命理体系合参，专属全息命格报告。四柱推命·紫微斗数·称骨算命·奇门遁甲·纳音五行·神煞体系·姓名五格，115维度精准推演。">
+<meta property="og:image" content="https://example.com/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="天机所示">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="天机所示 · 八字命格推演">
+<meta name="twitter:description" content="七大命理体系合参，专属全息命格报告。">
+<meta name="twitter:image" content="https://example.com/og-cover.png">
+
+<!-- JSON-LD 结构化数据 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "天机所示",
+  "alternateName": "It Is Said · 天机推演系统",
+  "url": "https://example.com/",
+  "description": "融合四柱推命、紫微斗数、称骨算命、奇门遁甲、纳音五行、神煞体系、姓名五格七大命理体系，AI驱动115维度命格矩阵推演，生成专属全息命格报告。",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "zh-CN",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY",
+    "description": "七维命格免费精准推演，天机全息报告付费解锁"
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "天机所示",
+    "url": "https://example.com/"
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+  <!-- Polyfills for older browsers/OPPO/WeChat compatibility -->
+  <script src="https://cdn.jsdelivr.net/npm/es6-promise@4.2.8/dist/es6-promise.auto.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/regenerator-runtime@0.13.11/runtime.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/whatwg-fetch@3.6.20/dist/fetch.umd.min.js"></script>
+</head>
+<body>
+
+
+<canvas id="stars"></canvas>
+
+<!-- ═══ HERO ═══ -->
+<section class="sec active" id="hero">
+  <div class="brand-sub">推天命 · 知人事 · 晓乾坤</div>
+  <div class="brand-main">天机所示</div>
+  <div class="brand-en" style="letter-spacing:8px;font-size:18px">☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷</div>
+  <div class="tagline">融合<b>四柱推命 · 紫微斗数 · 称骨算命</b><br>× 奇门遁甲 · 纳音五行 · 神煞体系 · 姓名玄机</div>
+  <div class="divider-gold"><span>☯</span></div>
+  <div class="counter">
+    <div class="counter-item">
+      <div class="counter-num" id="cnt-users">18,432</div>
+      <div class="counter-label">位命主</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-num">115</div>
+      <div class="counter-label">维度分析</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-num">96.7%</div>
+      <div class="counter-label">满意率</div>
+    </div>
+  </div>
+  <div class="features">
+    <span class="feat-tag">三命合参</span>
+    <span class="feat-tag">3000年命理精华</span>
+    <span class="feat-tag">专属天机编号</span>
+    <span class="feat-tag">深度命格报告</span>
+    <span class="feat-tag">人生大运时间轴</span>
+  </div>
+  <button class="btn-start" onclick="showSection('wizard')">免费精准测算命格</button>
+</section>
+
+<!-- ═══ WIZARD ═══ -->
+<section class="sec" id="wizard">
+<div class="wizard-wrap">
+  <!-- Form -->
+  <div class="step active" id="s1">
+    <div class="step-label">天命契约</div>
+    <div class="step-title">锁定推演</div>
+    <div class="step-desc">请填写公历生日，系统自动换算农历干支</div>
+    <div class="fg">
+      <label>命主姓名</label>
+      <input id="f-name" type="text" placeholder="请输入真实姓名">
+    </div>
+    <div class="fg">
+      <label>性别</label>
+      <select id="f-gender">
+        <option value="男">男命</option>
+        <option value="女">女命</option>
+      </select>
+    </div>
+
+    <div class="fg">
+      <label>出生日期 (公历)</label>
+      <div class="birth-date-selects">
+        <select id="f-year" class="form-input select-y"></select>
+        <select id="f-month" class="form-input select-m" onchange="updateDaySelect()"></select>
+        <select id="f-day" class="form-input select-d"></select>
+      </div>
+    </div>
+    <div class="fg">
+      <label>出生时辰 (公历)</label>
+      <select id="f-hour" class="form-input">
+        <option value="0">子时 (23:00 - 00:59)</option>
+        <option value="1">丑时 (01:00 - 02:59)</option>
+        <option value="2">寅时 (03:00 - 04:59)</option>
+        <option value="3">卯时 (05:00 - 06:59)</option>
+        <option value="4">辰时 (07:00 - 08:59)</option>
+        <option value="5">巳时 (09:00 - 10:59)</option>
+        <option value="6">午时 (11:00 - 12:59)</option>
+        <option value="7">未时 (13:00 - 14:59)</option>
+        <option value="8">申时 (15:00 - 16:59)</option>
+        <option value="9">酉时 (17:00 - 18:59)</option>
+        <option value="10">戌时 (19:00 - 20:59)</option>
+        <option value="11">亥时 (21:00 - 22:59)</option>
+      </select>
+    </div>
+    
+    <input type="text" id="f-hp" name="website" style="display:none;position:absolute;left:-9999px" tabindex="-1" autocomplete="off">
+    <button class="btn-next" id="btn-submit" onclick="submitOrder()">查看我的命格推演</button>
+  </div>
+</div>
+</section>
+
+<!-- ═══ PREVIEW (free) ═══ -->
+<section class="sec" id="preview">
+  <div class="preview-wrap">
+    <div class="prev-header">
+      <div class="prev-tag">七维推演 · 命格解析</div>
+      <div class="prev-name" id="prev-name">命主</div>
+    </div>
+    <div class="prev-sections" id="prev-sections"></div>
+    <div class="prev-summary">
+      <div class="prev-summary-label">☯ 三命合参 · 综合批断</div>
+      <div id="prev-summary-text"></div>
+    </div>
+    <div class="dayun-block" id="dayun-block" style="display:none">
+      <div class="dayun-header">
+        <span class="dayun-title">大运时间轴</span>
+        <span class="dayun-start" id="dayun-start-info"></span>
+      </div>
+      <div id="dayun-rows"></div>
+      <div class="liunian-block">
+        <div class="liunian-title">近年流年太岁</div>
+        <div class="liunian-row" id="liunian-row"></div>
+      </div>
+    </div>
+    <div class="prev-year-hook" id="prev-year-hook"></div>
+    <div class="prev-coda" id="prev-coda"></div>
+    <div class="prev-coda-tail" id="prev-coda-tail" onclick="showPaymentFromPreview()" style="cursor:pointer"></div>
+    <div class="prev-fade-lock" id="prev-fade-lock" style="display:none">
+      <div class="prev-lock-title">天机详解包含</div>
+      <div class="prev-lock-item">大运详细解读 · 每步大运吉凶与策略</div>
+      <div class="prev-lock-item">流年太岁影响 · 逐年关键节点预判</div>
+      <div class="prev-lock-item">财运婚姻事业健康全维度深析</div>
+      <div class="prev-lock-item">姓名五格深度互参 · 与命格吉凶对照</div>
+      <div class="prev-lock-item">贵人方位 · 开运时机与行动指南</div>
+    </div>
+    <div class="prev-pay-cta" id="prev-pay-cta" style="display:none">
+      <button class="btn-unlock" onclick="showPaymentFromPreview()">解锁天机万字详解 · ¥99</button>
+    </div>
+    <div class="prev-share" id="prev-share" style="display:none">
+      <button class="btn-share" id="btn-share" onclick="doShare()">分享给朋友 · 邀TA一同测算</button>
+      <div class="share-hint" id="share-hint">复制链接，发送至微信好友或朋友圈</div>
+    </div>
+    <!-- 分享海报弹窗 -->
+    <div id="poster-modal" onclick="document.getElementById('poster-modal').style.display='none'" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);z-index:10000;overflow-y:auto;-webkit-overflow-scrolling:touch">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top,0px)) 20px 12px">
+        <div style="color:#333333;font-size:13px;font-family:sans-serif;letter-spacing:1px">长按图片保存 · 分享给好友</div>
+        <div onclick="document.getElementById('poster-modal').style.display='none'" style="color:#000000;font-size:22px;line-height:1;padding:4px 8px;cursor:pointer">✕</div>
+      </div>
+      <div onclick="event.stopPropagation()" style="text-align:center;padding:0 20px 40px">
+        <img id="poster-img" style="width:100%;max-width:380px;border-radius:10px;display:block;margin:0 auto;box-shadow:0 8px 40px rgba(0,0,0,.5)">
+      </div>
+    </div>
+    <!-- 微信分享引导遮罩 -->
+    <div id="wx-share-guide" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);z-index:9999">
+      <div style="position:absolute;top:0;right:0;padding:16px 20px;text-align:right;pointer-events:none">
+        <svg width="60" height="80" viewBox="0 0 60 80" fill="none">
+          <path d="M50 70 Q50 20 10 10" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#a)"/>
+          <defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#000"/></marker></defs>
+        </svg>
+        <div style="color:#000;font-size:18px;letter-spacing:2px;margin-top:4px;font-family:'STSong','宋体',serif">点击右上角</div>
+        <div style="color:#000;font-size:24px;font-weight:700;letter-spacing:3px;margin-top:6px;font-family:'STSong','宋体',serif">···</div>
+        <div style="color:#000;font-size:15px;letter-spacing:2px;margin-top:8px;font-family:'STSong','宋体',serif">发送给朋友 / 朋友圈</div>
+      </div>
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:82%;max-width:320px;background:#ffffff;border:2px solid #000000;border-radius:8px;padding:24px 20px;text-align:center">
+        <div style="color:#000000;font-weight:700;font-size:15px;letter-spacing:2px;margin-bottom:16px;font-family:'STSong','宋体',serif">或直接复制个人专属链接</div>
+        <div id="wx-share-url" style="color:#000000;font-size:12px;background:#ffffff;border:1px solid #000000;border-radius:4px;padding:10px 12px;word-break:break-all;margin-bottom:14px;letter-spacing:.5px;line-height:1.6"></div>
+        <button onclick="wxCopyShareUrl()" style="width:100%;padding:12px;background:#000000;color:#ffffff;border:none;border-radius:4px;font-size:15px;font-weight:700;letter-spacing:2px;cursor:pointer" id="wx-copy-btn">复制链接</button>
+        <div style="color:#333333;font-size:11px;margin-top:14px;line-height:1.8">复制后粘贴到微信 → 发送<br>好友收到后可点击查看命格</div>
+        <div onclick="document.getElementById('wx-share-guide').style.display='none'" style="color:#555555;font-size:12px;margin-top:18px;cursor:pointer;letter-spacing:1px">点击此处关闭</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PAYMENT ═══ -->
+<section class="sec" id="payment">
+  <div class="pay-title">天机详解</div>
+  <div class="pay-subtitle">☯ 天机命格万字详解 · ¥99</div>
+
+  <div class="order-card">
+    <div class="order-row">
+      <span class="order-key">命主</span>
+      <span class="order-val" id="pay-name">—</span>
+    </div>
+    <div class="order-row">
+      <span class="order-key">分析体系</span>
+      <span class="order-val" style="font-size:12px;color:var(--text-dim)">四柱·紫微·称骨·奇门·纳音·神煞</span>
+    </div>
+    <div class="order-row">
+      <span class="order-key">报告字数</span>
+      <span class="order-val">万字深度详解</span>
+    </div>
+    <div class="order-row">
+      <span class="order-key">天机编号</span>
+      <span class="order-val" id="pay-orderid">—</span>
+    </div>
+  </div>
+
+  <div class="price-box">
+    <div class="price-label">测试专享</div>
+    <div><span class="price-unit" style="vertical-align:super;font-size:20px">¥</span><span class="price-amount">99</span></div>
+    <div style="margin-top:8px;font-size:11px;color:var(--text-muted);font-family:sans-serif">首批限时优惠 · 原价¥368</div>
+  </div>
+
+  <div class="qr-box" id="qr-box">
+    <div class="qr-placeholder" id="qr-placeholder">正在生成支付码...<br><span style="font-size:12px;color:var(--text-muted)">请稍候</span></div>
+    <style>#qr-box img { user-select: auto; -webkit-user-select: auto; -webkit-touch-callout: default; } #qr-box canvas { display: none !important; }</style>
+  </div>
+  
+  <a id="btn-wechat-direct" target="_blank" style="display:none; width:100%; max-width:380px; padding:15px; background:#07c160; color:#fff; font-weight:700; text-align:center; letter-spacing:2px; font-size:16px; border-radius:4px; text-decoration:none; margin:16px auto; box-sizing:border-box;">一键唤起微信支付</a>
+  <div id="wechat-close-hint" style="display:none; font-size:12px; color:#ff4d4f; text-align:center; padding:0 20px; line-height:1.5; margin-bottom:16px;">
+    ⚠️ 支付完成后，如果页面被强制关闭，<br>请在聊天框<b>再次点击原链接</b>，报告会自动弹出！
+  </div>
+
+  <div class="pay-methods" id="pay-methods" style="display:none">长按下方二维码直接支付 &middot; 支付后自动跳转</div>
+  <div id="poll-status" style="font-size:12px;color:var(--text-muted);font-family:sans-serif;display:none">
+    ⟳ 等待支付确认...
+  </div>
+
+  <div class="order-id-display">订单号：<span id="pay-orderid2">—</span></div>
+
+  <button class="btn-paid" id="btn-paid" onclick="startGenerate()" style="display:none">已完成支付 · 手动确认</button>
+
+  <div class="pay-note">
+    支付完成后页面将<b>自动跳转</b><br>
+    请勿关闭此页面<br>
+    如长时间未跳转，请联系客服并提供订单号
+  </div>
+</section>
+
+<!-- ═══ LOADING ═══ -->
+<section class="sec" id="loading">
+  <div class="loading-sym" id="loading-sym">☯</div>
+  <div class="loading-title">天机推演引擎运算中</div>
+  <div class="loading-subtitle">万字精解命格 · 推演过程不可草率</div>
+  <div class="loading-steps" id="lsteps">
+    <div class="lstep" id="ls0">✦ 解析八字坐标，定位日元格局...</div>
+    <div class="lstep" id="ls1">✦ 排列紫微斗数命盘，勘察十二宫...</div>
+    <div class="lstep" id="ls2">✦ 推演称骨骨重，校验先天际遇...</div>
+    <div class="lstep" id="ls3">✦ 测算奇门遁甲局势，锁定贵人方位...</div>
+    <div class="lstep" id="ls4">✦ 推演纳音五行，揭示先天能量底色...</div>
+    <div class="lstep" id="ls5">✦ 解析神煞体系，点评吉凶神煞...</div>
+    <div class="lstep" id="ls6">✦ 剖析姓名五格，验证名与命的契合...</div>
+    <div class="lstep" id="ls7">✦ 七体系合参，推演财运婚姻事业格局...</div>
+    <div class="lstep" id="ls8">✦ 逐步大运流年，精准定位时机节点...</div>
+    <div class="lstep" id="ls9">✦ 撰写万字专属命格详解，请稍候...</div>
+  </div>
+  <div class="loading-bar"><div class="loading-fill" id="lfill"></div></div>
+  <div class="loading-countdown" id="loading-countdown">预计还需 3 分 00 秒</div>
+</section>
+
+<!-- ═══ REPORT ═══ -->
+<section class="sec" id="report">
+<div class="report-wrap">
+  <div class="report-header">
+    <div class="report-brand">☯ 天机所示 · 全息命格详解</div>
+    <div class="report-name" id="rpt-name">命主</div>
+    <div class="report-id" id="rpt-id">天机编号 TJ-000000</div>
+    <div class="report-seals">
+      <span class="seal">四柱推命</span>
+      <span class="seal">紫微斗数</span>
+      <span class="seal">称骨算命</span>
+      <span class="seal">奇门遁甲</span>
+      <span class="seal">纳音五行</span>
+      <span class="seal">神煞体系</span>
+      <span class="seal">姓名玄机</span>
+    </div>
+  </div>
+  <div class="report-body" id="report-body"></div>
+  <!-- 降级提示：推演服务繁忙时显示 -->
+  <div id="fallback-notice" style="display:none;margin:16px 0;padding:14px 18px;background:#ffffff;border:1.5px solid #000000;border-radius:4px;font-size:14px;color:#000000;font-family:sans-serif;line-height:1.7">
+    <b>天机推演繁忙</b>，当前报告由本地命理引擎生成，深度解析版本正在排队。
+    <button onclick="retryGenerate()" style="margin-left:12px;padding:6px 16px;background:#000;color:#fff;border:none;border-radius:4px;font-size:13px;cursor:pointer">重新深度推演</button>
+  </div>
+  <div class="report-actions">
+    <button class="btn-action btn-share" onclick="shareReport()">分享详解</button>
+    <button class="btn-action" onclick="copyReport()">复制全文</button>
+  </div>
+  <!-- 发送到邮箱 -->
+  <div id="email-section" style="margin-top:32px;padding:24px;background:var(--card2);border:1px solid var(--border);border-radius:10px;text-align:center">
+    <div style="font-size:15px;color:var(--text-muted);margin-bottom:6px;letter-spacing:1px">报告永久存档 · 发送到邮箱</div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">命格报告将发送至你的邮箱，可随时查阅</div>
+    <div style="display:flex;gap:8px;max-width:420px;margin:0 auto">
+      <input id="email-input" type="email" placeholder="请输入邮箱地址"
+        style="flex:1;padding:12px 14px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text);font-size:15px;outline:none">
+      <button id="email-btn" onclick="sendReportEmail()"
+        style="padding:12px 20px;background:var(--text);color:var(--bg);border:none;border-radius:6px;font-size:15px;cursor:pointer;white-space:nowrap">
+        发送
+      </button>
+    </div>
+    <div id="email-status" style="margin-top:12px;font-size:13px;color:var(--text-muted)"></div>
+  </div>
+</div>
+</section>
+
+<footer id="site-footer" onclick="showSection('about')">
+  <div class="footer-disclaimer">本报告仅供娱乐参考，不构成任何投资、医疗或人生决策建议 · 点击了解推演体系</div>
+  <div class="footer-powered">天机-Ω 推演核心 · 三命合参算法引擎</div>
+</footer>
+
+<!-- ═══ ABOUT PAGE ═══ -->
+<section class="sec" id="about">
+  <div class="about-wrap">
+    <button class="about-back" onclick="showSection('hero')">← 返回主页</button>
+    <div class="about-page-title">天机推演体系</div>
+    <div class="about-page-sub">☯ 系统说明 · 古籍文献 · 免责声明</div>
+
+    <div class="about-section">
+      <h3>☰ 推演引擎简介</h3>
+      <p>天机所示采用自主研发的<b>天机-Ω 推演核心</b>，融合三千年华夏命理精华与现代计算技术，构建115维度命格矩阵模型。系统以<b>三命合参</b>为核心方法论——以四柱推命定格局根基，以紫微斗数定宫位星曜，以称骨算命定先天分量，三法互相印证，取其交集，去其偏差，最终形成一份高度个性化的命格全息报告。</p>
+    </div>
+
+    <div class="about-section">
+      <h3>☲ 核心命理体系</h3>
+      <ul>
+        <li><b>四柱推命</b>——以出生年、月、日、时四柱八字为基础，推演日元强弱、格局用神、十神关系与大运走向，为命格分析的核心骨架。</li>
+        <li><b>紫微斗数</b>——依据农历生辰排列十二宫命盘，安置十四主星及辅星、煞星，结合四化飞星，精准定位命宫、财帛、官禄、夫妻等关键宫位。</li>
+        <li><b>称骨算命</b>——源自唐代袁天罡所传，以年、月、日、时四柱对应骨重，合计称骨总值，查阅命格等级与对应命诗，判断先天命运分量。</li>
+        <li><b>纳音五行</b>——《三命通会》纳音体系，以六十甲子纳音五行为命主补充五行属性，与日元五行交叉印证，深化命格解析精度。</li>
+        <li><b>神煞体系</b>——包含天乙贵人、文昌星、桃花星、驿马星等传统神煞，揭示命局中隐藏的吉凶力量与人生特殊机缘。</li>
+        <li><b>奇门遁甲</b>——以出生时盘为基，参考命主当前大运时段，辅助判断贵人方位与行动时机。</li>
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h3>☵ 古籍文献来源</h3>
+      <p>系统内置经典命理文献知识库，推演时自动引用相关段落作为推演基准：</p>
+      <div style="margin-top:12px">
+        <span class="about-tag">《滴天髓》</span>
+        <span class="about-tag">《渊海子平》</span>
+        <span class="about-tag">《子平真诠》</span>
+        <span class="about-tag">《三命通会》</span>
+        <span class="about-tag">《紫微斗数全书》</span>
+        <span class="about-tag">《太微赋》</span>
+        <span class="about-tag">《奇门遁甲秘笈》</span>
+        <span class="about-tag">《称骨歌》</span>
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h3>☶ 报告生成流程</h3>
+      <ul>
+        <li><b>第一步</b>：根据公历生辰自动换算农历，精准推算四柱八字。</li>
+        <li><b>第二步</b>：分析日元强弱、五行分布、格局用神，生成命格画像。</li>
+        <li><b>第三步</b>：排列紫微命盘，定位十四主星与辅星在十二宫的分布。</li>
+        <li><b>第四步</b>：计算称骨骨重，查阅对应命格等级与历史命诗。</li>
+        <li><b>第五步</b>：三命合参交叉验证，统一命格基调，消除体系间分歧。</li>
+        <li><b>第六步</b>：推演大运流年、神煞吉凶，生成开运行动指南。</li>
+        <li><b>第七步</b>：综合以上数据，由推演引擎生成专属命格全息报告。</li>
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h3>☷ 免责声明</h3>
+      <div class="about-disclaimer">
+        本平台所提供的命理推演报告，<b>仅供文化娱乐与个人参考之用</b>，不构成任何形式的投资建议、医疗诊断、法律意见或人生重大决策依据。<br><br>
+        命理学属传统文化范畴，其推演结果因人而异、因解读方式而异，<b>不具有科学上的预测准确性保证</b>。报告中所涉及的吉凶判断、财运走向、感情分析等内容，均为传统命理体系的文化诠释，请命主理性看待，自主判断。<br><br>
+        如命主存在心理健康问题、重大生活危机或紧急医疗状况，请及时寻求专业人士帮助，切勿以命理报告替代专业建议。<br><br>
+        天机所示保留对报告内容的最终解释权。购买即视为同意以上条款。
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h3>版权信息</h3>
+      <p style="color:#aaa;font-size:12px">© 2026 天机所示 · tianji-oracle<br>天机-Ω 推演核心算法 · 保留所有权利<br>未经授权，禁止转载、复制或商业使用本平台生成内容。</p>
+    </div>
+
+  </div>
+</section>
+
+<script src="main.js?v=6"></script>
+
+<!-- History Floating Button -->
+<div id="history-fab" style="position:fixed; bottom:20px; right:20px; width:50px; height:50px; border-radius:25px; background:linear-gradient(135deg, #d4af37, #f3e5ab); color:#000; text-align:center; line-height:50px; font-size:24px; box-shadow:0 4px 15px rgba(0,0,0,0.5); cursor:pointer; z-index:9999;" onclick="showHistoryModal()">
+    📜
+</div>
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+:root {
+  --color-ink: #102a43;
+  --color-body: #293747;
+  --color-muted: #66717b;
+  --color-paper: #f5f2eb;
+  --color-panel: #ebe5da;
+  --color-line: #c9c0b2;
+  --color-accent: #8f2d2d;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-serif: "Songti SC", "STSong", serif;
+  --font-sans: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --content-width: 1180px;
+  --reading-width: 720px;
+}

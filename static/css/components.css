@@ -1,0 +1,172 @@
+/* Masthead: one dominant editorial identity, with utilities kept secondary. */
+.topline { display: none; }
+.site-header.masthead {
+  position: relative;
+  display: flex;
+  min-height: 228px;
+  padding: 44px 0 36px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+}
+.masthead-utility {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+.masthead .brand {
+  align-items: center;
+  width: auto;
+  padding-right: 0;
+  border-right: 0;
+  color: var(--color-ink);
+}
+.masthead .brand strong {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: clamp(58px, 6.2vw, 78px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: .12em;
+  transform: translateX(.06em);
+}
+.masthead .brand small {
+  margin-top: 12px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .38em;
+  transform: translateX(.19em);
+}
+.masthead .brand-note {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 24px 0 0;
+  color: var(--color-body);
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: .12em;
+}
+.masthead .brand-note::before,
+.masthead .brand-note::after {
+  display: none;
+  content: none;
+}
+.masthead .header-search {
+  width: 210px;
+  padding: 2px 9px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(16, 42, 67, .055);
+}
+.masthead .header-search input { padding: 6px 2px; font-size: 12px; }
+.masthead .header-search button { color: var(--color-ink); font-size: 11px; }
+.main-nav {
+  position: static;
+  border-top: 0;
+  border-bottom: 1px solid rgba(16, 42, 67, .16);
+}
+.main-nav .nav-scroll { justify-content: center; gap: 46px; }
+
+/* Footer: concise identity, essential navigation, one contact line. */
+.site-footer {
+  padding: 38px 0 20px;
+  border-top: 0;
+  background: #e9e4da;
+  color: var(--color-ink);
+}
+.footer-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  padding-bottom: 28px;
+}
+.footer-identity { max-width: 590px; }
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+.footer-identity > span {
+  margin-left: 12px;
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+.footer-identity p {
+  max-width: none;
+  margin: 12px 0 0;
+  color: #56616b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+  color: #3f4d58;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.footer-links a:hover { color: var(--color-accent); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 17px;
+  border-top: 0;
+  color: #747b7f;
+  font-size: 11px;
+}
+
+/* Editorial separators: spacing and tone first; rules only mark active state or quotes. */
+.news-desk,
+.lead-grid { border-bottom: 0; }
+.signal-bar {
+  border-left: 0;
+  border-radius: 2px;
+}
+.section-heading {
+  padding-bottom: 8px;
+  border-bottom: 0;
+}
+.story-card--text,
+.story-card--compact.story-card--text,
+.featured.story-card--text {
+  border: 0;
+  border-top: 0;
+  box-shadow: 0 1px 0 rgba(16, 42, 67, .08), 0 8px 24px rgba(16, 42, 67, .035);
+}
+.story-card--compact,
+.story-card--secondary,
+.lead-side .story-card { border-bottom: 0; }
+.story-card--text .story-source { border-top: 0; }
+.info-lead { border-bottom: 0; }
+.empty-state { border: 0; }
+.footer-bottom a { color: var(--color-ink); }
+
+@media (max-width: 700px) {
+  .site-header.masthead { min-height: 186px; padding: 50px 0 28px; }
+  .masthead-utility > span { display: none; }
+  .masthead-utility { justify-content: flex-end; top: 13px; }
+  .masthead .header-search { width: 170px; }
+  .masthead .brand strong { font-size: 46px; }
+  .masthead .brand-note { gap: 10px; margin-top: 18px; }
+  .masthead .brand-note::before,
+  .masthead .brand-note::after { width: 18px; }
+  .masthead .brand-note { font-size: 16px; letter-spacing: .08em; }
+  .footer-main { display: block; padding-bottom: 22px; }
+  .footer-links { flex-wrap: wrap; gap: 12px 22px; margin-top: 24px; white-space: normal; }
+  .footer-bottom { gap: 12px; flex-direction: column; }
+}
